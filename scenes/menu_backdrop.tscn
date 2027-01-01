@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_backdrop.gd" id="script"]
+[ext_resource type="Environment" path="res://materials/arena_environment.tres" id="environment"]
+[ext_resource type="ArrayMesh" path="res://assets/models/arena_floor.res" id="floor"]
+[ext_resource type="Material" path="res://materials/arena_ground.tres" id="ground"]
+[ext_resource type="PackedScene" path="res://scenes/knight.tscn" id="knight"]
+
+[node name="MenuBackdrop" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86603, -0.38302, 0.32139, 0, 0.64279, 0.76604, -0.5, -0.66341, 0.55667, 0, 3, 0)
+light_energy = 1.5
+light_specular = 0.22
+shadow_enabled = true
+directional_shadow_max_distance = 12.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+material_override = ExtResource("ground")
+cast_shadow = 0
+mesh = ExtResource("floor")
+
+[node name="Player" parent="." instance=ExtResource("knight")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.26, 0, 0)
+
+[node name="Enemy" parent="." instance=ExtResource("knight")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.26, 0, 0)
+accent = Color(0.3, 1, 0.25, 1)
+armor = Color(0.33, 0.31, 0.37, 1)
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.25, 1.3)
+current = true
+fov = 36.0
+near = 0.05
+far = 1000.0

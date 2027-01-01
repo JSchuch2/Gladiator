@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/knight_model.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/plume.gd" id="plume"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_pelvis.res" id="pelvis"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_torso.res" id="torso"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_head.res" id="head"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_upper_arm_l.res" id="upper_arm_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_forearm_l.res" id="forearm_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_upper_arm_r.res" id="upper_arm_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_forearm_r.res" id="forearm_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_sword.res" id="sword"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_thigh_l.res" id="thigh_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_shin_l.res" id="shin_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_foot_l.res" id="foot_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_thigh_r.res" id="thigh_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_shin_r.res" id="shin_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/knight_foot_r.res" id="foot_r"]
+
+[node name="Knight" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Hips" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.192, 0)
+mesh = ExtResource("pelvis")
+
+[node name="Torso" type="MeshInstance3D" parent="Body/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
+mesh = ExtResource("torso")
+
+[node name="Head" type="MeshInstance3D" parent="Body/Hips/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.092, 0)
+mesh = ExtResource("head")
+
+[node name="Plume" type="Node3D" parent="Body/Hips/Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.073, -0.0108)
+script = ExtResource("plume")
+
+[node name="ArmL" type="MeshInstance3D" parent="Body/Hips/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.044, 0.074, 0)
+mesh = ExtResource("upper_arm_l")
+
+[node name="ForearmL" type="MeshInstance3D" parent="Body/Hips/Torso/ArmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, -0.06, 0)
+mesh = ExtResource("forearm_l")
+
+[node name="ArmR" type="MeshInstance3D" parent="Body/Hips/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.044, 0.074, 0)
+mesh = ExtResource("upper_arm_r")
+
+[node name="ForearmR" type="MeshInstance3D" parent="Body/Hips/Torso/ArmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.06, 0)
+mesh = ExtResource("forearm_r")
+
+[node name="Sword" type="MeshInstance3D" parent="Body/Hips/Torso/ArmR/ForearmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.062, 0)
+mesh = ExtResource("sword")
+
+[node name="LegL" type="MeshInstance3D" parent="Body/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021, -0.006, 0)
+mesh = ExtResource("thigh_l")
+
+[node name="ShinL" type="MeshInstance3D" parent="Body/Hips/LegL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.086, 0)
+mesh = ExtResource("shin_l")
+
+[node name="FootL" type="MeshInstance3D" parent="Body/Hips/LegL/ShinL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.083, 0)
+mesh = ExtResource("foot_l")
+
+[node name="LegR" type="MeshInstance3D" parent="Body/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021, -0.006, 0)
+mesh = ExtResource("thigh_r")
+
+[node name="ShinR" type="MeshInstance3D" parent="Body/Hips/LegR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.086, 0)
+mesh = ExtResource("shin_r")
+
+[node name="FootR" type="MeshInstance3D" parent="Body/Hips/LegR/ShinR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.083, 0)
+mesh = ExtResource("foot_r")

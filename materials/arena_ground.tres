@@ -1,0 +1,29 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ground/ground_albedo.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/ground/ground_normal.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/ground/ground_orm.jpg" id="orm"]
+[ext_resource type="Texture2D" path="res://assets/ground/ground_emission.jpg" id="emission"]
+[ext_resource type="Texture2D" path="res://assets/ground/detail_albedo.jpg" id="detail_albedo"]
+[ext_resource type="Texture2D" path="res://assets/ground/detail_normal.jpg" id="detail_normal"]
+[ext_resource type="Texture2D" path="res://assets/ground/detail_mask.png" id="detail_mask"]
+
+[resource]
+albedo_texture = ExtResource("albedo")
+roughness_texture = ExtResource("orm")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 2.0
+emission_texture = ExtResource("emission")
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("orm")
+detail_enabled = true
+detail_mask = ExtResource("detail_mask")
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = ExtResource("detail_albedo")
+detail_normal = ExtResource("detail_normal")
+texture_filter = 5

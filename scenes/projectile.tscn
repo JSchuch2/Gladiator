@@ -1,8 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/projectile.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/projectile.png" id="texture"]
-[ext_resource type="Material" path="res://materials/projectile_glow.tres" id="glow"]
+[ext_resource type="ArrayMesh" path="res://assets/models/slash.res" id="slash"]
 
 [sub_resource type="BoxShape3D" id="body"]
 size = Vector3(0.3, 0.02, 0.225)
@@ -17,23 +16,16 @@ script = ExtResource("script")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0371)
 shape = SubResource("body")
 
-[node name="Sprite1" type="Sprite3D" parent="."]
-transform = Transform3D(1.5, 0, 0, 0, 0, 1, 0, -1.5, 0, 0, 0, 0)
-material_override = ExtResource("glow")
+[node name="Blade" type="MeshInstance3D" parent="."]
+mesh = ExtResource("slash")
 cast_shadow = 0
-texture = ExtResource("texture")
 
-[node name="Sprite2" type="Sprite3D" parent="."]
-transform = Transform3D(1.5, 0, 0, 0, 0, 1, 0, -1.5, 0, 0, 0.0095, 0)
-material_override = ExtResource("glow")
-cast_shadow = 0
-texture = ExtResource("texture")
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+light_energy = 0.45
+omni_range = 1.0
 
-[node name="Sprite3" type="Sprite3D" parent="."]
-transform = Transform3D(1.5, 0, 0, 0, 0, 1, 0, -1.5, 0, 0, -0.0109, 0)
-material_override = ExtResource("glow")
-cast_shadow = 0
-texture = ExtResource("texture")
+[node name="Trail" type="GPUParticles3D" parent="."]
 
 [node name="Lifetime" type="Timer" parent="."]
 wait_time = 2.0

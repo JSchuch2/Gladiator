@@ -2,10 +2,18 @@
 
 [ext_resource type="Theme" path="res://materials/ui_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://scripts/menu.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu_background.png" id="background"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player/idle_0.png" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/menu_backdrop.tscn" id="backdrop"]
 [ext_resource type="AudioStream" path="res://assets/music/menu_theme.mp3" id="music"]
 [ext_resource type="PackedScene" path="res://scenes/options_menu.tscn" id="options"]
+
+[sub_resource type="Gradient" id="shade_colors"]
+offsets = PackedFloat32Array(0, 0.28, 0.62)
+colors = PackedColorArray(0, 0, 0.02, 0.82, 0, 0, 0.02, 0.6, 0, 0, 0.02, 0)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("shade_colors")
+width = 256
+height = 4
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -16,107 +24,82 @@ mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Backdrop" parent="." instance=ExtResource("backdrop")]
+
+[node name="Shade" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("background")
+texture = SubResource("shade")
 expand_mode = 1
 
-[node name="Buttons" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 210.0
+offset_right = 1100.0
+offset_bottom = 360.0
+theme_type_variation = &"Title"
+text = "GLADIATOR"
+
+[node name="Rule" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 372.0
+offset_right = 640.0
+offset_bottom = 375.0
 mouse_filter = 2
+color = Color(0.66, 0.53, 0.27, 1)
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 392.0
+offset_right = 1100.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(0.75, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 28
+text = "Two knights. One arena in the sky."
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 500.0
+offset_right = 576.0
+offset_bottom = 900.0
+mouse_filter = 2
+theme_override_constants/separation = 24
 
 [node name="PlayButton" type="Button" parent="Buttons"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -156.1
-offset_top = -172.4
-offset_right = 156.1
-offset_bottom = -77.62
-theme_override_font_sizes/font_size = 59
-alignment = 0
+custom_minimum_size = Vector2(440, 86)
+layout_mode = 2
 text = "PLAY"
 
 [node name="OptionsButton" type="Button" parent="Buttons"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -235.1
-offset_top = -47.38
-offset_right = 235.1
-offset_bottom = 47.38
-theme_override_font_sizes/font_size = 59
-alignment = 0
+custom_minimum_size = Vector2(440, 86)
+layout_mode = 2
 text = "OPTIONS"
 
 [node name="ExitButton" type="Button" parent="Buttons"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -156.1
-offset_top = 77.62
-offset_right = 156.1
-offset_bottom = 172.4
-theme_override_font_sizes/font_size = 59
-alignment = 0
+custom_minimum_size = Vector2(440, 86)
+layout_mode = 2
 text = "EXIT"
-
-[node name="GladiatorLeft" type="TextureRect" parent="Buttons"]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -624.2
-offset_top = -270.7
-offset_right = -135.8
-offset_bottom = 270.7
-mouse_filter = 2
-texture = ExtResource("player")
-expand_mode = 1
-flip_h = true
-
-[node name="GladiatorRight" type="TextureRect" parent="Buttons"]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 135.8
-offset_top = -270.7
-offset_right = 624.2
-offset_bottom = 270.7
-mouse_filter = 2
-texture = ExtResource("player")
-expand_mode = 1
-
 
 [node name="OptionsMenu" parent="." instance=ExtResource("options")]
 visible = false
-layout_mode = 1
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 136.0
+offset_top = 470.0
+offset_right = 676.0
+offset_bottom = 900.0
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("music")

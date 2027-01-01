@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="script"]
 [ext_resource type="Environment" path="res://materials/arena_environment.tres" id="environment"]
-[ext_resource type="Texture2D" path="res://assets/sprites/floor.png" id="floor"]
-[ext_resource type="Material" path="res://materials/floor_glow.tres" id="floor_glow"]
+[ext_resource type="ArrayMesh" path="res://assets/models/arena_floor.res" id="floor"]
+[ext_resource type="Material" path="res://materials/arena_ground.tres" id="ground"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
@@ -19,18 +19,20 @@ environment = ExtResource("environment")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.86603, -0.38302, 0.32139, 0, 0.64279, 0.76604, -0.5, -0.66341, 0.55667, 0, 3, 0)
 light_energy = 1.5
+light_specular = 0.22
+shadow_enabled = true
+directional_shadow_max_distance = 12.0
 
-[node name="Floor" type="Sprite3D" parent="."]
-transform = Transform3D(15, 0, 0, 0, 0, 1, 0, -15, 0, 0, 0, 0)
-material_override = ExtResource("floor_glow")
+[node name="Floor" type="MeshInstance3D" parent="."]
+material_override = ExtResource("ground")
 cast_shadow = 0
-texture = ExtResource("floor")
+mesh = ExtResource("floor")
 
 [node name="Player" parent="." instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.198, -3.304)
 
 [node name="Enemy" parent="." instance=ExtResource("enemy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.198, 3.304)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.04, 0.198, 3.304)
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

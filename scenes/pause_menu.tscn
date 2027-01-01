@@ -23,63 +23,79 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(1, 1, 1, 0.106)
+color = Color(0, 0.01, 0.04, 0.55)
 
-[node name="Buttons" type="Control" parent="Root"]
+[node name="Frame" type="PanelContainer" parent="Root"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -280.0
+offset_right = 290.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -232.0
+offset_right = 220.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Root/Buttons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.38, 1)
+theme_override_font_sizes/font_size = 72
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Root/Buttons"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.66, 0.53, 0.27, 1)
 
 [node name="PlayButton" type="Button" parent="Root/Buttons"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -156.1
-offset_top = -172.4
-offset_right = 156.1
-offset_bottom = -77.62
-theme_override_font_sizes/font_size = 59
-alignment = 0
-text = "PLAY"
+custom_minimum_size = Vector2(440, 86)
+layout_mode = 2
+text = "RESUME"
 
 [node name="OptionsButton" type="Button" parent="Root/Buttons"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -235.1
-offset_top = -47.38
-offset_right = 235.1
-offset_bottom = 47.38
-theme_override_font_sizes/font_size = 59
-alignment = 0
+custom_minimum_size = Vector2(440, 86)
+layout_mode = 2
 text = "OPTIONS"
 
 [node name="ExitButton" type="Button" parent="Root/Buttons"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -156.1
-offset_top = 77.62
-offset_right = 156.1
-offset_bottom = 172.4
-theme_override_font_sizes/font_size = 59
-alignment = 0
+custom_minimum_size = Vector2(440, 86)
+layout_mode = 2
 text = "EXIT"
 
 [node name="OptionsMenu" parent="Root" instance=ExtResource("options")]
 visible = false
 layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -215.0
+offset_right = 320.0
+offset_bottom = 215.0

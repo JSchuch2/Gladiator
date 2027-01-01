@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/knight.tscn" id="knight"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot.ogg" id="shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/get_hit.ogg" id="hit"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.3, 0.4, 0.06)
+
+[node name="Gladiator" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("knight")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.198, 0)
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0313, 0, 0)
+shape = SubResource("body")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.02, 0.015, -0.31)
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("shoot")
+max_polyphony = 4
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hit")
+max_polyphony = 2
