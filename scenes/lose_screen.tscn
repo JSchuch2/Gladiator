@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://materials/ui_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/menu.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_background.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/idle_0.png" id="player"]
+[ext_resource type="AudioStream" path="res://assets/music/menu_theme.mp3" id="music"]
+
+[node name="LoseScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("background")
+expand_mode = 1
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Buttons"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -235
+offset_top = -172
+offset_right = 235
+offset_bottom = -78
+theme_override_font_sizes/font_size = 58
+text = "YOU LOSE"
+
+[node name="PlayButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -182.5
+offset_top = -28.68
+offset_right = 182.5
+offset_bottom = 28.68
+theme_override_font_sizes/font_size = 31
+alignment = 0
+text = "PLAY AGAIN?"
+
+[node name="ExitButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -156.1
+offset_top = 77.62
+offset_right = 156.1
+offset_bottom = 172.4
+theme_override_font_sizes/font_size = 59
+alignment = 0
+text = "EXIT"
+
+[node name="GladiatorLeft" type="TextureRect" parent="Buttons"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -624.2
+offset_top = -270.7
+offset_right = -135.8
+offset_bottom = 270.7
+mouse_filter = 2
+texture = ExtResource("player")
+expand_mode = 1
+flip_h = true
+
+[node name="GladiatorRight" type="TextureRect" parent="Buttons"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 135.8
+offset_top = -270.7
+offset_right = 624.2
+offset_bottom = 270.7
+mouse_filter = 2
+texture = ExtResource("player")
+expand_mode = 1
+
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+autoplay = true

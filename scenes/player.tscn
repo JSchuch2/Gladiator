@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://materials/gladiator_frames.tres" id="frames"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot.ogg" id="shoot"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.3016, 0.4, 0.0078)
+
+[node name="Player" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Sprite" type="AnimatedSprite3D" parent="."]
+flip_h = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0313, 0, -0.0013)
+shape = SubResource("body")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0.98325, 0.18227, 0, 0.18227, -0.98325, -0.16, 0.177, -0.31)
+current = true
+fov = 60.0
+near = 0.05
+far = 1000.0
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.02, 0.015, -0.31)
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("shoot")
+max_polyphony = 4

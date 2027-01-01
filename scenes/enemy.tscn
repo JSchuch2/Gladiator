@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://materials/gladiator_frames.tres" id="frames"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.2938, 0.4, 0.02)
+
+[node name="Enemy" type="Node3D"]
+script = ExtResource("script")
+speed = 0.0
+
+[node name="Sprite" type="AnimatedSprite3D" parent="."]
+flip_h = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0316, 0, 0)
+shape = SubResource("body")

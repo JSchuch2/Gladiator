@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/player/idle_0.png" id="idle_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/attack_0.png" id="attack_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/attack_2.png" id="attack_2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("attack_0")
+}, {
+"duration": 3.0,
+"texture": ExtResource("attack_1")
+}, {
+"duration": 2.0,
+"texture": ExtResource("attack_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 25.0,
+"texture": ExtResource("idle_0")
+}, {
+"duration": 25.0,
+"texture": ExtResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 60.0
+}]

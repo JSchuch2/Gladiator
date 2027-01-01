@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectile.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/projectile.png" id="texture"]
+[ext_resource type="Material" path="res://materials/projectile_glow.tres" id="glow"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.3, 0.02, 0.225)
+
+[node name="Projectile" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0371)
+shape = SubResource("body")
+
+[node name="Sprite1" type="Sprite3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 0, 1, 0, -1.5, 0, 0, 0, 0)
+material_override = ExtResource("glow")
+cast_shadow = 0
+texture = ExtResource("texture")
+
+[node name="Sprite2" type="Sprite3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 0, 1, 0, -1.5, 0, 0, 0.0095, 0)
+material_override = ExtResource("glow")
+cast_shadow = 0
+texture = ExtResource("texture")
+
+[node name="Sprite3" type="Sprite3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 0, 1, 0, -1.5, 0, 0, -0.0109, 0)
+material_override = ExtResource("glow")
+cast_shadow = 0
+texture = ExtResource("texture")
+
+[node name="Lifetime" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true

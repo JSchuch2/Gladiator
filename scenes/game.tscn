@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="script"]
+[ext_resource type="Environment" path="res://materials/arena_environment.tres" id="environment"]
+[ext_resource type="Texture2D" path="res://assets/sprites/floor.png" id="floor"]
+[ext_resource type="Material" path="res://materials/floor_glow.tres" id="floor_glow"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="pause"]
+[ext_resource type="AudioStream" path="res://assets/music/battle_theme.mp3" id="music"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86603, -0.38302, 0.32139, 0, 0.64279, 0.76604, -0.5, -0.66341, 0.55667, 0, 3, 0)
+light_energy = 1.5
+
+[node name="Floor" type="Sprite3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 0, 1, 0, -15, 0, 0, 0, 0)
+material_override = ExtResource("floor_glow")
+cast_shadow = 0
+texture = ExtResource("floor")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.198, -3.304)
+
+[node name="Enemy" parent="." instance=ExtResource("enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.198, 3.304)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+autoplay = true

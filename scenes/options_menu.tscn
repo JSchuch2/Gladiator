@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://materials/ui_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/options_menu.gd" id="script"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.7
+offset_top = -247
+offset_right = 226.3
+offset_bottom = -153
+theme_override_font_sizes/font_size = 59
+text = "OPTIONS"
+
+[node name="VolumeLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.3
+offset_top = -71.47
+offset_right = 107.3
+offset_bottom = -28.54
+theme_override_font_sizes/font_size = 26
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.7
+offset_top = -30.66
+offset_right = 190.7
+offset_bottom = 30.66
+max_value = 1.0
+step = 0.01
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.4
+offset_top = 97.88
+offset_right = 106
+offset_bottom = 167.5
+theme_override_font_sizes/font_size = 43
+alignment = 0
+text = "BACK"
